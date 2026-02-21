@@ -42,9 +42,13 @@ jobs:
   test-frontend:
     name: Frontend Tests
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -59,10 +63,12 @@ jobs:
           npm ci --frozen-lockfile || npm install --frozen-lockfile
 
       - name: Run build
+        working-directory: . 
         run: |
           npm run build
 
       - name: Run tests
+        working-directory: . 
         run: |
           make test-frontend
 
