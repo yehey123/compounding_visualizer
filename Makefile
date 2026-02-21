@@ -8,6 +8,8 @@ help:
 	@echo "  make build          - Build Docker containers using Docker Compose"
 	@echo "  make dev            - Start the development stack with hot-reloading"
 	@echo "  make clean          - Remove Docker artifacts and caches"
+	@echo "	 make up			 - starts the built application"
+	@echo "  make down 			 - stops the application"
 
 test:
 	@echo "Running all tests..."
@@ -21,17 +23,25 @@ test-frontend:
 	@echo "Running Vitest..."
 	cd frontend && npm test -- --run
 
+COMPOSE_CMD = docker compose --env-file .env.compose
+
 build:
 	@echo "Building Docker containers..."
-	docker compose build
+	$(COMPOSE_CMD) build
+
+up:
+	$(COMPOSE_CMD) up -d
+
+down: 
+	$(COMPOSE_CMD) down
 
 dev:
 	@echo "Launching development stack..."
-	docker compose up --build
+	$(COMPOSE_CMD) up --build
 
 clean:
 	@echo "Cleaning up..."
-	docker compose down --remove-orphans
+	$(COMPOSE_CMD) down --remove-orphans
 	find . -type d -name "__pycache__" -exec rm -rf {} +
 	rm -rf frontend/dist
 	rm -rf backend/.pytest_cache

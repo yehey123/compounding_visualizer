@@ -24,6 +24,7 @@ share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+.python-version
 
 # Virtual Environment
 .env
@@ -65,3 +66,6 @@ docker-compose.override.yml
 # Test
 .pytest_cache/
 .mypy_cache/
+
+# Deployment
+.env.compose

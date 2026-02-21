@@ -10,8 +10,6 @@ export abstract class InvestmentStrategy implements IInvestmentStrategy {
 }
 
 export class PHUITFStrategy extends InvestmentStrategy {
-  private readonly DEFAULT_ANNUAL_FEE = 0.015;
-
   constructor(
     annualCagr: number,
     private readonly annualFeeRate: number = 0.015

@@ -9,11 +9,16 @@ WORKDIR /app
 
 # Enable bytecode compilation
 ENV UV_COMPILE_BYTECODE=1
+
+# Set the virtual environment path
+ENV VIRTUAL_ENV=/opt/venv
+RUN uv venv $VIRTUAL_ENV
+ENV PATH="$VIRTUAL_ENV/bin:$PATH"
+
 # Copy only requirements to leverage Docker cache
 COPY requirements.txt .
 # Install dependencies into a virtual environment
-RUN uv venv /opt/venv && \
-    uv pip install --no-cache -r requirements.txt
+RUN uv pip install --no-cache -r requirements.txt
 
 # Stage 2: Final runtime image
 FROM python:3.12-slim
@@ -23,7 +28,8 @@ WORKDIR /app
 # Copy the virtual environment from the builder
 COPY --from=builder /opt/venv /opt/venv
 # Ensure the virtual environment is used
-ENV PATH="/opt/venv/bin:$PATH"
+ENV VIRTUAL_ENV=/opt/venv
+ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
 # Copy the application code
 COPY app/ ./app/
