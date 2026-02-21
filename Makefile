@@ -11,9 +11,6 @@ help:
 	@echo "	 make up			 - starts the built application"
 	@echo "  make down 			 - stops the application"
 
-test:
-	@echo "Running all tests..."
-	@(make test-backend & make test-frontend & wait)
 
 test-backend:
 	@echo "Running Pytest..."
@@ -23,6 +20,9 @@ test-frontend:
 	@echo "Running Vitest..."
 	cd frontend && npm test -- --run
 
+test: test-backend test-frontend
+	@echo "Running all tests..."
+	
 COMPOSE_CMD = docker compose --env-file .env.compose
 
 build:

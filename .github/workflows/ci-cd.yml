@@ -31,8 +31,7 @@ jobs:
 
       - name: Run tests
         run: |
-          cd tests
-          python -m pytest . -v --cov=../backend/app --cov-report=xml --cov-fail-under=80
+          make test-backend
 
       - name: Upload coverage report
         uses: actions/upload-artifact@v4
@@ -66,8 +65,7 @@ jobs:
 
       - name: Run tests
         run: |
-          cd frontend
-          npx vitest run
+          make test-frontend
 
   docker-build:
     name: Docker Build & Push
