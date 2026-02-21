@@ -60,8 +60,7 @@ jobs:
 
       - name: Run build
         run: |
-          cd frontend
-          npm run build
+          make build-dev-fe
 
       - name: Run tests
         run: |

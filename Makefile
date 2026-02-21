@@ -1,6 +1,6 @@
 # Makefile for Compounding Visualizer
-
-.PHONY: help test test-backend test-frontend build build-backend build-frontend dev clean
+ 
+.PHONY: help test test-backend test-frontend build build-backend build-frontend dev clean up down build-dev-fe
 
 help:
 	@echo "Available commands:"
@@ -11,6 +11,10 @@ help:
 	@echo "	 make up			 - starts the built application"
 	@echo "  make down 			 - stops the application"
 
+
+build-dev-fe:
+	@echo "Building frontend"
+	cd frontend && npm run build
 
 test-backend:
 	@echo "Running Pytest..."
